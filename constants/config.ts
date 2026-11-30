@@ -25,6 +25,10 @@ let STATIC_FILE_DOMAIN: string
 let JSON_FILE_PATH: string
 let SITE_URL: `https://${string}`
 let GTM_ID: string
+// reCAPTCHA Enterprise project and keys; production keeps the mirrordaily project and keys
+let RECAPTCHA_PROJECT_ID = 'mirrordaily'
+let RECAPTCHA_SITE_KEY = '6LfXbQIrAAAAAPrIGJH_oBhdpNsDTkO5IwlM4UfX'
+let RECAPTCHA_API_KEY = 'AIzaSyCCEuV8oEN0SZsU0Fg7E6e2gx-fdTCQLAQ'
 
 const ENV = (function () {
   const env = process.env.NEXT_PUBLIC_ENV
@@ -39,8 +43,6 @@ const ENV = (function () {
 const GCP_PROJECT_ID = 'mirrordaily'
 // Project that receives Cloud Logging writes and traces; defaults to GCP_PROJECT_ID.
 const GCP_LOG_PROJECT_ID = process.env.GCP_PROJECT_ID || GCP_PROJECT_ID
-const RECAPTCHA_SITE_KEY = '6LfXbQIrAAAAAPrIGJH_oBhdpNsDTkO5IwlM4UfX'
-const RECAPTCHA_API_KEY = 'AIzaSyCCEuV8oEN0SZsU0Fg7E6e2gx-fdTCQLAQ'
 const RECAPTCHA_SCORE = 0.7
 /** section shorts must use specific key for navigation purpose */
 const FIXED_KEY_FOR_SECTION_SHORTS = 'shorts'
@@ -56,6 +58,9 @@ switch (ENV) {
     break
 
   case ENVIRONMENT.STAGING:
+    RECAPTCHA_PROJECT_ID = 'mirrordaily-nonprod'
+    RECAPTCHA_SITE_KEY = '6LcLmTkuAAAAAHthI3dRV8UQaQBv6_d-kTASDv1J'
+    RECAPTCHA_API_KEY = 'AIzaSyCDmzOpxsTDnjyJw_4NUQulIpVWogeuPb0'
     STATIC_FILE_DOMAIN = 'statics-staging.mirrordaily.news'
     JSON_FILE_PATH = `https://${STATIC_FILE_DOMAIN}${JSON_ROOT}`
     SITE_URL = 'https://staging.mirrordaily.news'
@@ -63,6 +68,9 @@ switch (ENV) {
     break
 
   case ENVIRONMENT.DEVELOPMENT:
+    RECAPTCHA_PROJECT_ID = 'mirrordaily-nonprod'
+    RECAPTCHA_SITE_KEY = '6LcLmTkuAAAAAHthI3dRV8UQaQBv6_d-kTASDv1J'
+    RECAPTCHA_API_KEY = 'AIzaSyCDmzOpxsTDnjyJw_4NUQulIpVWogeuPb0'
     STATIC_FILE_DOMAIN = 'statics-dev.mirrordaily.news'
     JSON_FILE_PATH = `https://${STATIC_FILE_DOMAIN}${JSON_ROOT}`
     SITE_URL = 'https://dev.mirrordaily.news'
@@ -70,6 +78,9 @@ switch (ENV) {
     break
 
   default:
+    RECAPTCHA_PROJECT_ID = 'mirrordaily-nonprod'
+    RECAPTCHA_SITE_KEY = '6LcLmTkuAAAAAHthI3dRV8UQaQBv6_d-kTASDv1J'
+    RECAPTCHA_API_KEY = 'AIzaSyCDmzOpxsTDnjyJw_4NUQulIpVWogeuPb0'
     STATIC_FILE_DOMAIN = 'statics-dev.mirrordaily.news'
     JSON_FILE_PATH = `https://${STATIC_FILE_DOMAIN}${JSON_ROOT}`
     SITE_URL = 'https://dev.mirrordaily.news'
@@ -174,6 +185,7 @@ export {
   STATIC_JSON_TOPIC_NEWS,
   GCP_PROJECT_ID,
   GCP_LOG_PROJECT_ID,
+  RECAPTCHA_PROJECT_ID,
   RECAPTCHA_SITE_KEY,
   RECAPTCHA_API_KEY,
   RECAPTCHA_SCORE,
