@@ -1,4 +1,5 @@
 import {
+  RECAPTCHA_PROJECT_ID,
   RECAPTCHA_SITE_KEY,
   RECAPTCHA_API_KEY,
   RECAPTCHA_SCORE,
@@ -49,7 +50,7 @@ export default function useRecaptcha() {
 
     try {
       const response = await fetch(
-        `https://recaptchaenterprise.googleapis.com/v1/projects/mirrordaily/assessments?key=${RECAPTCHA_API_KEY}`,
+        `https://recaptchaenterprise.googleapis.com/v1/projects/${RECAPTCHA_PROJECT_ID}/assessments?key=${RECAPTCHA_API_KEY}`,
         {
           method: 'POST',
           cache: 'no-cache',
