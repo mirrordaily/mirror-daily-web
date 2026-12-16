@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import type { FullScreenAdUnit } from '@/constants/ad'
 import { fullScreenAdMap } from '@/constants/ad'
+import { isChromeUserAgent } from '@/utils/chrome-user-agent'
 
 declare global {
   interface Window {
@@ -57,6 +58,12 @@ export default function FullScreenAd({ slotKey, onEmpty }: Props) {
   }, [clearTimerForCloseBtn])
 
   useEffect(() => {
+    // Chrome 核心瀏覽器不顯示手機廣告：不請求蓋版，也不觸發 onEmpty 的 fallback
+    if (isChromeUserAgent(window.navigator.userAgent)) {
+      setIsAdEnabled(false)
+      return
+    }
+
     if (!divId || !window?.googletag) {
       return
     }
