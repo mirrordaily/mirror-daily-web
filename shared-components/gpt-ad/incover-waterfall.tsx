@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import FullScreenAd from './full-screen-ad'
 import { NonDesktopGptAd } from './non-desktop-gpt-ad'
+import { isChromeUserAgent } from '@/utils/chrome-user-agent'
 
 export default function IncoverWaterfall() {
   const [showFallback, setShowFallback] = useState(false)
@@ -11,7 +12,12 @@ export default function IncoverWaterfall() {
     <>
       <FullScreenAd
         slotKey="homepage_mw"
-        onEmpty={() => setShowFallback(true)}
+        onEmpty={() => {
+          if (isChromeUserAgent(window.navigator.userAgent)) {
+            return
+          }
+          setShowFallback(true)
+        }}
       />
       {showFallback && (
         <NonDesktopGptAd
